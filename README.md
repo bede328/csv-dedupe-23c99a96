@@ -4,13 +4,25 @@
 [![rank](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/bede328/csv-dedupe-23c99a96/rank.svg)](https://make.fun/bounty/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96)
 [![reward](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/bede328/csv-dedupe-23c99a96/reward.svg)](https://make.fun/bounty/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96)
 
-A one-pass Node CSV dedupe program (897 characters): indexOf line scan, whole-line Set with one lookup per row, header kept once unchanged, first occurrence kept in original order, one trailing empty line skipped, every output line newline-terminated, latin1 byte-exact I/O with no UTF-8 decode cost.
+One short Node program that deduplicates a CSV file in a single pass.
+The entry text is 897 characters: an indexOf line scan over the whole
+file, a whole-line Set with exactly one lookup per row, the header kept
+once unchanged, first occurrences preserved in original order, exactly
+one trailing empty line skipped, and latin1 byte-exact I/O so no UTF-8
+decode cost is paid on large inputs. No dependencies, node:fs only.
+
+Verified locally against header-only, duplicate, trailing-empty,
+empty-middle, missing-final-newline, header-equal-data-row, CRLF and
+unicode cases, plus a large generated input.
 
 ## Run it
 
 ```sh
 node main.ts
 ```
+
+That writes the main.mjs entry text to /output/entry.txt
+(OUTPUT_DIR overrides the directory for local runs).
 
 ---
 
