@@ -1,8 +1,8 @@
 // Fastest CSV Dedupe Sprint in Node - make.fun bounty entry.
-// Writes the entry text (a complete main.mjs program, 913 chars,
+// Writes the entry text (a complete main.mjs program, 897 chars,
 // under the 1000-character gate) to /output/entry.txt: one-pass indexOf
-// scan, whole-line Set with a single lookup per row, header seeded so it
-// prints once, one trailing empty line skipped, latin1 byte-exact I/O.
+// scan, whole-line Set with a single lookup per row, header kept once
+// unchanged, one trailing empty line skipped, latin1 byte-exact I/O.
 // Node 22 stdlib only, no network, fully deterministic.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,7 +16,7 @@ const LINES = [
   "const len=text.length, nl=text.indexOf('\\n');",
   "const header=nl<0?text:text.slice(0,nl);",
   "const kept=text?[header]:[];",
-  "const seen=new Set(kept); // seeded: header prints once",
+  "const seen=new Set(); // data rows only",
   "for(let pos=nl<0?len:nl+1;pos<len;){",
   "  const end=text.indexOf('\\n',pos);",
   "  const stop=end<0?len:end;",
